@@ -638,6 +638,12 @@ static void tagAttribute(void* pXml, char* pTag, char *pAttribute, char* pConten
         case PARSING_TRKPT_EXTENSIONS:
         case PARSING_TRKPT_EXTENSIONS_GPXTPX:
         case PARSING_WPT_EXTENSIONS:
+            if (strcmp(pTag, "extensions") == 0 ||
+                strcmp(pTag, "gpxtpx:trackpointextension") == 0 ||
+                strcmp(pTag, "gpxtpx:hr") == 0)
+                break;
+            if (gExtensionStr.empty() || gExtensionStr.back() != '>')
+                break;
             gExtensionStr.resize(gExtensionStr.size() - 1); // remove '>'
             gExtensionStr += " ";
             gExtensionStr += pAttribute;
