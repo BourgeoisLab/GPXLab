@@ -361,10 +361,10 @@ static void tagContent(void* pXml, char* pTag, char* pContent)
                     else if (strcmp(pTag, "email") == 0)
                     {
                         size_t atPos = sContent.find_last_of("@");
-                        if (atPos > 0)
+                        if (atPos != string::npos && atPos > 0 && atPos + 1 < sContent.length())
                         {
                             gpxm->metadata.author.email.id = sContent.substr(0, atPos);
-                            gpxm->metadata.author.email.domain = sContent.substr(atPos);
+                            gpxm->metadata.author.email.domain = sContent.substr(atPos + 1);
                         }
                     }
                     else if (strcmp(pTag, "url") == 0)
