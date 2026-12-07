@@ -40,9 +40,6 @@ PointEditCommand::PointEditCommand(GPX_wrapper *gpxmw, int trackNumber, int trac
 
 PointEditCommand::~PointEditCommand()
 {
-    if (sValue)
-        for (size_t i = 0; i < numProperties; ++i)
-            delete &sValue[i];
     delete[] property;
     delete[] sValue;
     delete[] dValue;
