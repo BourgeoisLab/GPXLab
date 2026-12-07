@@ -644,7 +644,7 @@ static void tagAttribute(void* pXml, char* pTag, char *pAttribute, char* pConten
         case PARSING_TRKPT_EXTENSIONS:
         case PARSING_TRKPT_EXTENSIONS_GPXTPX:
         case PARSING_WPT_EXTENSIONS:
-            if (strcmp(pTag, "extensions") == 0 ||
+            if ((strcmp(pTag, "extensions") == 0 && xml->recursionDepth == gExtensionLevelDepth - 1) ||
                 strcmp(pTag, "gpxtpx:trackpointextension") == 0 ||
                 strcmp(pTag, "gpxtpx:hr") == 0)
                 break;
@@ -763,7 +763,7 @@ static void closeTag(void* pXml, char* pTag)
         case PARSING_TRKSEG_EXTENSIONS:
         case PARSING_TRKPT_EXTENSIONS:
         case PARSING_WPT_EXTENSIONS:
-            if (strcmp(pTag, "extensions") == 0)
+            if (strcmp(pTag, "extensions") == 0 && xml->recursionDepth == gExtensionLevelDepth - 1)
             {
                 gExtensionVector = nullptr;
                 xml->state = gExtensionPrevState;
