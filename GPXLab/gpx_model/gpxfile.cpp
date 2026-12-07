@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <string>
@@ -53,13 +54,18 @@ static int getChar(void* ptr)
 
 static time_t strToTime(const string str)
 {
+    int year = 0, month = 0, day = 0, hour = 0, minute = 0, second = 0;
+    if (sscanf(str.c_str(), "%d-%d-%dT%d:%d:%d", &year, &month, &day, &hour, &minute, &second) < 3)
+        return 0;
+
     struct tm timeinfo;
-    timeinfo.tm_year = atoi(str.substr(0, 4).c_str()) - 1900;
-    timeinfo.tm_mon = atoi(str.substr(5, 2).c_str()) - 1;
-    timeinfo.tm_mday = atoi(str.substr(8, 2).c_str());
-    timeinfo.tm_hour = atoi(str.substr(11, 2).c_str());
-    timeinfo.tm_min = atoi(str.substr(14, 2).c_str());
-    timeinfo.tm_sec = atoi(str.substr(17, 2).c_str());
+    memset(&timeinfo, 0, sizeof(struct tm));
+    timeinfo.tm_year = year - 1900;
+    timeinfo.tm_mon = month - 1;
+    timeinfo.tm_mday = day;
+    timeinfo.tm_hour = hour;
+    timeinfo.tm_min = minute;
+    timeinfo.tm_sec = second;
     timeinfo.tm_isdst = 0;
     return mktime(&timeinfo);
 }
